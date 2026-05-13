@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #111827;
+  --color-gold: #c8a24a;
+  --color-cream: #f8f5ef;
+  --color-charcoal: #2f2f2f;
+  --color-white: #ffffff;
+  --color-soft-gray: #f3f4f6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-charcoal font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  body.no-scroll {
+    overflow: hidden;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif text-navy;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  h1 { @apply text-4xl sm:text-5xl lg:text-6xl leading-[1.1] font-medium; }
+  h2 { @apply text-3xl sm:text-4xl lg:text-5xl leading-[1.15] font-medium; }
+  h3 { @apply text-2xl sm:text-3xl leading-snug font-medium; }
+  h4 { @apply text-xl sm:text-2xl leading-snug font-medium; }
+  h5 { @apply text-lg sm:text-xl font-medium; }
+
+  p { @apply leading-relaxed; }
+
+  a { @apply transition-colors duration-200; }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-cream;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs uppercase tracking-widest text-gold font-medium;
+  }
+
+  .divider-gold {
+    @apply block w-12 h-px bg-gold;
+  }
+
+  .navy-pattern {
+    background-image:
+      radial-gradient(circle at 18% 22%, rgba(200, 162, 74, 0.10) 0, transparent 42%),
+      radial-gradient(circle at 82% 70%, rgba(200, 162, 74, 0.08) 0, transparent 40%);
+  }
+}
